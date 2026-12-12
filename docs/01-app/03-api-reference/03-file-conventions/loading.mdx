@@ -116,6 +116,8 @@ Run the corresponding check before streaming starts to return a `404`, `403`, or
 
 For a `404`, you can check the slug in [Proxy](/docs/app/api-reference/file-conventions/proxy), then rewrite it to a not-found route or [return a `404` response](/docs/app/api-reference/file-conventions/proxy#producing-a-response). Keep Proxy checks fast, and avoid fetching full content there.
 
+> **Good to know:** Proxy also runs for client-side navigations, which request an RSC payload for the same URL. A `404` response to that request makes the router fall back to a full page load. Proxy doesn't expose the `rsc` header (see [RSC requests and rewrites](/docs/app/api-reference/file-conventions/proxy#rsc-requests-and-rewrites)), so to keep soft navigations, skip the check when the browser's `Sec-Fetch-Dest` request header is present and isn't `document`. The page's own `notFound()` still renders the not-found UI for those navigations.
+
 <details>
 <summary>When does streaming start?</summary>
 
